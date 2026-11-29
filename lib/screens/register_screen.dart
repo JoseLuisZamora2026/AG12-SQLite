@@ -25,7 +25,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   final RegisterService _registerService = RegisterService();
 
-  // Validar apellidos
+  // Validar apellidos.
   String? validarApellido(String? value) {
     if (value == null || value.trim().isEmpty) {
       return 'Este campo es obligatorio';
@@ -39,7 +39,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     return null;
   }
 
-  // Validar telefono
+  // Validar teléfono.
   String? validarTelefono(String? value) {
     if (value == null || value.trim().isEmpty) {
       return 'El teléfono es obligatorio';
@@ -52,7 +52,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     return null;
   }
 
-  // Validar correo
+  // Validar correo electrónico.
   String? validarCorreo(String? value) {
     if (value == null || value.trim().isEmpty) {
       return 'El correo es obligatorio';
@@ -66,7 +66,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     return null;
   }
 
-  // Validar numero de control
+  // Validar número de control.
   String? validarNumeroControl(String? value) {
     if (value == null || value.trim().isEmpty) {
       return 'El número de control es obligatorio';
@@ -79,7 +79,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     return null;
   }
 
-  // Registrar usuario en SQLite mediante la API REST
+  // Registrar usuario mediante la API REST.
   Future<void> registrar() async {
     if (!_formKey.currentState!.validate()) {
       return;
@@ -182,7 +182,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ),
               const SizedBox(height: 25),
 
-              // Apellido paterno
+              // Apellido paterno.
               TextFormField(
                 controller: _apellidoPaternoController,
                 textCapitalization: TextCapitalization.characters,
@@ -195,7 +195,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ),
               const SizedBox(height: 15),
 
-              // Apellido materno
+              // Apellido materno.
               TextFormField(
                 controller: _apellidoMaternoController,
                 textCapitalization: TextCapitalization.characters,
@@ -208,7 +208,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ),
               const SizedBox(height: 15),
 
-              // Telefono
+              // Teléfono.
               TextFormField(
                 controller: _telefonoController,
                 keyboardType: TextInputType.phone,
@@ -225,7 +225,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ),
               const SizedBox(height: 15),
 
-              // Correo
+              // Correo electrónico.
               TextFormField(
                 controller: _correoController,
                 keyboardType: TextInputType.emailAddress,
@@ -238,7 +238,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ),
               const SizedBox(height: 15),
 
-              // Numero de control
+              // Número de control.
               TextFormField(
                 controller: _numeroControlController,
                 textCapitalization: TextCapitalization.characters,
@@ -251,7 +251,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ),
               const SizedBox(height: 25),
 
-              // Boton registrar
+              // Botón registrar.
               ElevatedButton(
                 onPressed: _registrando ? null : registrar,
                 style: ElevatedButton.styleFrom(
@@ -275,3 +275,4 @@ class _RegisterScreenState extends State<RegisterScreen> {
     );
   }
 }
+
