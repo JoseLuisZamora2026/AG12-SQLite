@@ -1,32 +1,45 @@
+
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../models/usuario.dart';
 
 class RegisterService {
-  static const String apiBaseUrl = String.fromEnvironment('API_BASE_URL', defaultValue: 'http://localhost:5152');
+  // Dirección de la API en la computadora.
+  static const String baseUrl = 'http://192.168.1.149:5152';
 
-  //registrar usuario en MySQL mediante la API
+  // Registrar un usuario mediante la API REST.
+  Future<bool> registrarUsuario(Usuario usuario) async {
+    final url = Uri.parse('$baseUrl/api/Usuarios');
 
-Future<bool> registrarUsuario(Usuario usuario) async{
-  final url = Uri.parse('$apiBaseUrl/api/usuarios');
+    try {
+      final respuesta = await http
+          .post(
+        url,
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: jsonEncode(usuario.toApiJson()),
+      )
+          .timeout(const Duration(seconds: 15));
 
-  final respuesta = await http.post(url, headers: {
-    'Content-Type': 'application/json',
-  },
-  body: jsonEncode(usuario.toJson()),
-  );
+      // Registro exitoso.
+      if (respuesta.statusCode == 201 ||
+          respuesta.statusCode == 200) {
+        return true;
+      }
 
-  if (respuesta.statusCode == 201)
-    {
-      return true;
+      // Número de control duplicado.
+      if (respuesta.statusCode == 409) {
+        return false;
+      }
+
+      throw Exception(
+        'Error del servidor (${respuesta.statusCode}): '
+            '${respuesta.body}',
+      );
+    } catch (e) {
+      throw Exception('No fue posible registrar el usuario: $e');
     }
-
-  if(respuesta.statusCode ==409)
-    {
-      return false;
-    }
-  throw Exception('Error al registrar usuario: ${respuesta.statusCode} '
-  '${respuesta.body}'
-  );
-}
+  }
 }

@@ -1,3 +1,4 @@
+
 class Usuario {
   final int? id;
   final String apellidoPaterno;
@@ -15,6 +16,18 @@ class Usuario {
     required this.numeroControl,
   });
 
+  // Convertir los datos para enviarlos a la API REST.
+  Map<String, dynamic> toApiJson() {
+    return {
+      'apellidoPaterno': apellidoPaterno.toUpperCase().trim(),
+      'apellidoMaterno': apellidoMaterno.toUpperCase().trim(),
+      'telefono': telefono.trim(),
+      'correo': correo.toUpperCase().trim(),
+      'numeroControl': numeroControl.toUpperCase().trim(),
+    };
+  }
+
+  // Convertir los datos para guardarlos en SQLite (AG12).
   Map<String, dynamic> toMap() {
     return {
       'id': id,
@@ -44,6 +57,7 @@ class Usuario {
     );
   }
 
+  // Recuperar los datos desde SQLite.
   factory Usuario.fromMap(Map<String, dynamic> map) {
     return Usuario(
       id: map['id'],
