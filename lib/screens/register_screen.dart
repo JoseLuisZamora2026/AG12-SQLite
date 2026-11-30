@@ -1,10 +1,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
 import '../models/usuario.dart';
 import '../services/register_service.dart';
-
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
 
